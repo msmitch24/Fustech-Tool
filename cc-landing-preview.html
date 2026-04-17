@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerCompass — Your Personal Career Intelligence Platform</title>
+<meta name="description" content="Career intelligence, salary benchmarks, gap analysis, and resume optimisation — all in one platform.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════════
+   CareerCompass — Shared Stylesheet
+   Design tokens, base elements, reusable components
+═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Brand */
+  --teal-900: #0a3d3a;
+  --teal-800: #134e4a;
+  --teal-700: #115e59;
+  --teal-600: #0f766e;
+  --teal-500: #0d9488;
+  --teal-400: #14b8a6;
+  --teal-100: #ccfbf1;
+  --teal-50:  #f0fdfa;
+
+  --amber:       #fbbf24;
+  --amber-light: #fef3c7;
+  --amber-dark:  #92400e;
+
+  /* Greys */
+  --slate-900: #0f172a;
+  --slate-800: #1e293b;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --slate-300: #cbd5e1;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+  --slate-50:  #f8fafc;
+
+  /* Status colours */
+  --red-50:    #fef2f2;
+  --red-100:   #fee2e2;
+  --red-500:   #ef4444;
+  --red-800:   #991b1b;
+  --green-50:  #f0fdf4;
+  --green-100: #dcfce7;
+  --green-500: #22c55e;
+  --green-800: #14532d;
+  --blue-50:   #eff6ff;
+  --blue-100:  #dbeafe;
+  --blue-800:  #1e40af;
+  --purple-100:#ede9fe;
+  --purple-800:#5b21b6;
+
+  /* Shape */
+  --radius:    12px;
+  --radius-lg: 16px;
+  --radius-sm: 8px;
+
+  /* Shadow */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
+  --shadow:    0 4px 14px rgba(15,118,110,.10);
+  --shadow-lg: 0 12px 40px rgba(15,118,110,.15);
+
+  /* Typography */
+  --font-serif: 'DM Serif Display', Georgia, serif;
+  --font-sans:  'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--slate-50);
+  color: var(--slate-900);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: var(--teal-600); text-decoration: none; transition: color .15s; }
+a:hover { color: var(--teal-500); }
+
+.hidden { display: none !important; }
+
+/* ═══ TYPOGRAPHY ═══════════════════════════════════════════════════ */
+.h-serif { font-family: var(--font-serif); letter-spacing: -.3px; }
+
+/* ═══ LAYOUT ═══════════════════════════════════════════════════════ */
+.container       { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.container-sm    { max-width: 720px;  margin: 0 auto; padding: 0 24px; }
+.container-md    { max-width: 860px;  margin: 0 auto; padding: 0 24px; }
+
+/* ═══ NAVIGATION ═══════════════════════════════════════════════════ */
+.nav {
+  background: var(--teal-800);
+  padding: 14px 24px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.nav-brand {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.nav-brand span { color: var(--amber); }
+.nav-brand:hover { color: #fff; opacity: .9; }
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.nav-link {
+  color: rgba(255,255,255,.75);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 7px;
+  transition: all .15s;
+  text-decoration: none;
+}
+.nav-link:hover { background: rgba(255,255,255,.08); color: #fff; }
+.nav-link.active { background: rgba(251,191,36,.18); color: var(--amber); font-weight: 600; }
+
+.nav-cta {
+  background: var(--amber);
+  color: var(--teal-900);
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all .15s;
+}
+.nav-cta:hover {
+  background: #fcd34d;
+  color: var(--teal-900);
+  transform: translateY(-1px);
+}
+
+/* ═══ BUTTONS ══════════════════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 22px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all .18s;
+  font-family: inherit;
+  letter-spacing: -.01em;
+  text-decoration: none;
+}
+.btn-primary { background: var(--teal-600); color: #fff; }
+.btn-primary:hover { background: var(--teal-500); color: #fff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(15,118,110,.25); }
+
+.btn-amber { background: var(--amber); color: var(--teal-900); }
+.btn-amber:hover { background: #fcd34d; color: var(--teal-900); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(251,191,36,.3); }
+
+.btn-outline { background: #fff; color: var(--slate-700); border: 1.5px solid var(--slate-200); }
+.btn-outline:hover { border-color: var(--teal-600); color: var(--teal-600); }
+
+.btn-sm { padding: 7px 14px; font-size: 13px; }
+.btn-lg { padding: 14px 30px; font-size: 15px; }
+.btn-full { width: 100%; justify-content: center; }
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+
+/* ═══ FORM ELEMENTS ═══════════════════════════════════════════════ */
+.inp {
+  width: 100%;
+  padding: 11px 15px;
+  border: 1.5px solid var(--slate-200);
+  border-radius: 9px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  color: var(--slate-900);
+  background: #fff;
+  font-family: inherit;
+}
+.inp:focus { border-color: var(--teal-600); box-shadow: 0 0 0 3px rgba(15,118,110,.08); }
+.inp::placeholder { color: var(--slate-400); }
+textarea.inp { resize: vertical; min-height: 70px; }
+select.inp { cursor: pointer; }
+
+.form-group { margin-bottom: 16px; }
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--slate-700);
+  margin-bottom: 6px;
+}
+.form-note {
+  font-size: 11px;
+  color: var(--slate-400);
+  font-weight: 400;
+  margin-left: 5px;
+}
+
+/* ═══ CARDS & PANELS ═══════════════════════════════════════════════ */
+.card {
+  background: #fff;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.card-highlighted {
+  border-color: var(--teal-500);
+  box-shadow: 0 2px 14px rgba(15,118,110,.10);
+}
+.card-amber {
+  border-color: var(--amber);
+  background: #fffbeb;
+}
+
+.panel-hdr {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--slate-400);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ═══ BADGES & CHIPS ═══════════════════════════════════════════════ */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.badge-green  { background: var(--green-100); color: var(--green-800); }
+.badge-red    { background: var(--red-100);   color: var(--red-800); }
+.badge-amber  { background: var(--amber-light); color: var(--amber-dark); }
+.badge-blue   { background: var(--blue-50);  color: var(--blue-800); }
+.badge-purple { background: var(--purple-100); color: var(--purple-800); }
+.badge-teal   { background: var(--teal-50);   color: var(--teal-800); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--slate-200);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all .18s;
+  font-size: 13.5px;
+  color: var(--slate-600);
+  user-select: none;
+  background: #fff;
+}
+.chip:hover { border-color: var(--teal-500); background: var(--teal-50); color: var(--teal-700); }
+.chip.selected { border-color: var(--teal-600); background: var(--teal-50); color: var(--teal-700); font-weight: 600; }
+
+/* ═══ INFO BOXES ═══════════════════════════════════════════════════ */
+.info-box {
+  background: var(--teal-50);
+  border-left: 3px solid var(--teal-500);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+  color: var(--teal-800);
+  line-height: 1.55;
+}
+.warn-box {
+  background: #fffbeb;
+  border-left: 3px solid var(--amber);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+  color: var(--amber-dark);
+  line-height: 1.55;
+}
+.tip-box {
+  background: var(--teal-50);
+  border: 1px solid #99f6e4;
+  border-radius: 9px;
+  padding: 11px 14px;
+  font-size: 13px;
+  color: var(--teal-800);
+  margin-bottom: 16px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  line-height: 1.55;
+}
+
+/* ═══ PROGRESS BAR ════════════════════════════════════════════════ */
+.progress {
+  background: var(--slate-100);
+  border-radius: 6px;
+  height: 9px;
+  overflow: hidden;
+  margin: 7px 0;
+}
+.progress-fill {
+  height: 9px;
+  border-radius: 6px;
+  transition: width .7s cubic-bezier(.4,0,.2,1);
+}
+
+/* ═══ GRID ═════════════════════════════════════════════════════════ */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+/* ═══ FILE UPLOAD DROP ZONE ═══════════════════════════════════════ */
+.dropzone {
+  border: 2px dashed var(--slate-200);
+  border-radius: 12px;
+  padding: 22px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .2s;
+  background: #fff;
+}
+.dropzone:hover, .dropzone.over, .dropzone.has { border-color: var(--teal-500); background: var(--teal-50); }
+.dropzone-icon { font-size: 28px; margin-bottom: 8px; }
+.dropzone-text { font-size: 13px; color: var(--slate-500); }
+.dropzone-text strong { color: var(--teal-600); }
+.dropzone-hint { font-size: 11px; color: var(--slate-400); margin-top: 4px; }
+
+.file-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--teal-50);
+  border: 1px solid #99f6e4;
+  color: var(--teal-700);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-top: 9px;
+}
+.file-badge .remove-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--teal-600);
+  font-size: 17px;
+  line-height: 1;
+  padding: 0;
+  opacity: .7;
+}
+.file-badge .remove-btn:hover { opacity: 1; }
+
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  color: var(--slate-400);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.or-divider::before, .or-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--slate-200);
+}
+
+/* ═══ FOOTER ═══════════════════════════════════════════════════════ */
+.footer {
+  background: var(--teal-900);
+  color: rgba(255,255,255,.7);
+  padding: 40px 24px 32px;
+  margin-top: 64px;
+}
+.footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 40px;
+}
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: #fff;
+  margin-bottom: 10px;
+}
+.footer-brand span { color: var(--amber); }
+.footer-tagline { font-size: 13px; line-height: 1.6; max-width: 320px; }
+.footer-col h4 {
+  color: var(--amber);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin-bottom: 14px;
+}
+.footer-col a {
+  display: block;
+  color: rgba(255,255,255,.65);
+  font-size: 13px;
+  padding: 4px 0;
+  transition: color .15s;
+}
+.footer-col a:hover { color: var(--amber); }
+.footer-bottom {
+  max-width: 1120px;
+  margin: 32px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  font-size: 12px;
+  color: rgba(255,255,255,.45);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ═══ ANIMATIONS ═══════════════════════════════════════════════════ */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+.fade-in { animation: fadeUp .4s ease both; }
+
+/* ═══ UTILITIES ════════════════════════════════════════════════════ */
+.text-center { text-align: center; }
+.text-muted  { color: var(--slate-500); }
+.text-sm     { font-size: 13px; }
+.mt-1 { margin-top: 8px; } .mt-2 { margin-top: 16px; } .mt-3 { margin-top: 24px; } .mt-4 { margin-top: 32px; }
+.mb-1 { margin-bottom: 8px; } .mb-2 { margin-bottom: 16px; } .mb-3 { margin-bottom: 24px; } .mb-4 { margin-bottom: 32px; }
+
+/* ═══ RESPONSIVE ═══════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .nav-inner { flex-direction: column; align-items: flex-start; }
+  .nav-links { width: 100%; justify-content: flex-start; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Landing Page — Hero, Features, CTA
+═══════════════════════════════════════════════════════════════════ */
+
+/* ═══ HERO ═════════════════════════════════════════════════════════ */
+.hero {
+  background: linear-gradient(145deg, #0a2e2b 0%, #134e4a 45%, #1a3a50 100%);
+  padding: 80px 24px 120px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 30%, rgba(251,191,36,.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 20% 70%, rgba(20,184,166,.10) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp .7s ease both;
+}
+.hero-icon {
+  width: 80px;
+  height: 80px;
+  background: var(--amber);
+  border-radius: 22px;
+  margin: 0 auto 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 40px rgba(251,191,36,.35);
+}
+.hero-icon svg {
+  width: 40px;
+  height: 40px;
+  stroke: var(--teal-900);
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: 64px;
+  color: #fff;
+  letter-spacing: -.8px;
+  margin-bottom: 18px;
+  line-height: 1;
+}
+.hero h1 span { color: var(--amber); }
+.hero-tagline {
+  font-size: 19px;
+  color: rgba(204,251,241,.85);
+  margin-bottom: 10px;
+  font-weight: 300;
+}
+.hero-sub {
+  font-size: 15px;
+  color: rgba(204,251,241,.55);
+  margin-bottom: 40px;
+  max-width: 580px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+.hero-ctas {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.hero-ctas .btn-lg { padding: 16px 34px; font-size: 16px; }
+.hero-ctas .btn-outline {
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  border-color: rgba(255,255,255,.18);
+  backdrop-filter: blur(8px);
+}
+.hero-ctas .btn-outline:hover {
+  background: rgba(255,255,255,.14);
+  border-color: rgba(255,255,255,.3);
+  color: #fff;
+}
+
+.hero-meta {
+  margin-top: 28px;
+  font-size: 12.5px;
+  color: rgba(204,251,241,.4);
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ═══ FEATURE SECTIONS ═════════════════════════════════════════════ */
+.section {
+  padding: 80px 24px;
+}
+.section-hdr { text-align: center; max-width: 680px; margin: 0 auto 56px; }
+.section-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--teal-600);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 42px;
+  color: var(--slate-900);
+  letter-spacing: -.6px;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+.section-desc {
+  font-size: 16px;
+  color: var(--slate-500);
+  line-height: 1.65;
+}
+
+/* ═══ FEATURES GRID ════════════════════════════════════════════════ */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.feature {
+  background: #fff;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  transition: all .25s;
+  position: relative;
+  overflow: hidden;
+}
+.feature::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal-600), var(--teal-400));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s;
+}
+.feature:hover {
+  border-color: var(--teal-500);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(15,118,110,.12);
+}
+.feature:hover::before { transform: scaleX(1); }
+
+.feature-icon {
+  width: 52px;
+  height: 52px;
+  background: var(--teal-50);
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 16px;
+}
+.feature h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--slate-900);
+  margin-bottom: 8px;
+  letter-spacing: -.2px;
+}
+.feature p {
+  font-size: 13.5px;
+  color: var(--slate-500);
+  line-height: 1.65;
+}
+
+/* ═══ PRODUCT SHOWCASE ═════════════════════════════════════════════ */
+.showcase {
+  background: linear-gradient(180deg, #fff 0%, var(--slate-50) 100%);
+  padding: 80px 24px;
+}
+.showcase-grid {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.showcase-content .section-eyebrow { text-align: left; }
+.showcase-content h2 {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  color: var(--slate-900);
+  letter-spacing: -.5px;
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+.showcase-content p {
+  font-size: 15.5px;
+  color: var(--slate-500);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+.showcase-list { list-style: none; margin-bottom: 28px; }
+.showcase-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--slate-700);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+.showcase-list .check {
+  color: var(--teal-600);
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.showcase-visual {
+  background: linear-gradient(145deg, var(--teal-800), #1a3a50);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  color: #fff;
+  box-shadow: 0 24px 60px rgba(15,118,110,.25);
+}
+.showcase-visual-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--amber);
+  margin-bottom: 14px;
+}
+.showcase-visual-num {
+  font-family: var(--font-serif);
+  font-size: 72px;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.showcase-visual-label {
+  font-size: 14px;
+  color: rgba(204,251,241,.8);
+  margin-bottom: 28px;
+}
+.showcase-visual-bars .bar-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: rgba(204,251,241,.7);
+  margin-bottom: 7px;
+  margin-top: 14px;
+}
+.showcase-visual-bars .bar-row strong { color: #fff; font-weight: 600; }
+.showcase-visual-bars .bar {
+  background: rgba(255,255,255,.12);
+  border-radius: 4px;
+  height: 7px;
+  overflow: hidden;
+}
+.showcase-visual-bars .bar-fill {
+  height: 7px;
+  background: var(--amber);
+  border-radius: 4px;
+}
+
+/* Reverse layout variant */
+.showcase.reverse .showcase-grid {
+  grid-template-columns: 1fr 1fr;
+  direction: rtl;
+}
+.showcase.reverse .showcase-content,
+.showcase.reverse .showcase-visual { direction: ltr; }
+
+/* ═══ CTA SECTION ══════════════════════════════════════════════════ */
+.cta-section {
+  background: linear-gradient(145deg, var(--teal-800), #1a3a50);
+  padding: 80px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(251,191,36,.1) 0%, transparent 60%);
+}
+.cta-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.cta-section h2 {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  color: #fff;
+  letter-spacing: -.6px;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.cta-section p {
+  font-size: 16px;
+  color: rgba(204,251,241,.8);
+  margin-bottom: 32px;
+  line-height: 1.65;
+}
+
+/* ═══ STATS STRIP ═════════════════════════════════════════════════ */
+.stats-strip {
+  background: #fff;
+  padding: 40px 24px;
+  border-bottom: 1px solid var(--slate-200);
+}
+.stats-grid {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+.stat-num {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  color: var(--teal-600);
+  line-height: 1;
+  letter-spacing: -.4px;
+}
+.stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slate-500);
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+/* ═══ RESPONSIVE ═══════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .hero { padding: 60px 20px 80px; }
+  .hero h1 { font-size: 42px; }
+  .hero-tagline { font-size: 16px; }
+  .section { padding: 56px 20px; }
+  .section-title { font-size: 32px; }
+  .features { grid-template-columns: 1fr; }
+  .showcase-grid { grid-template-columns: 1fr; gap: 32px; }
+  .showcase.reverse .showcase-grid { direction: ltr; }
+  .showcase-content h2 { font-size: 30px; }
+  .cta-section h2 { font-size: 32px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ NAVIGATION ═══════════════════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">✦ Career<span>Compass</span></a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="app.html" class="nav-link">Full Platform</a>
+      <a href="gap-analysis.html" class="nav-link">Gap Analysis</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="app.html" class="nav-cta">Start Free →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-icon">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+      </svg>
+    </div>
+    <h1>Career<span>Compass</span></h1>
+    <p class="hero-tagline">Your Personal Career Intelligence Platform</p>
+    <p class="hero-sub">Market-calibrated salary data, AI-powered gap analysis, resume optimisation, and target company intelligence — built for professionals who don't leave their next move to chance.</p>
+    <div class="hero-ctas">
+      <a href="app.html" class="btn btn-amber btn-lg">Begin My Analysis →</a>
+      <a href="gap-analysis.html" class="btn btn-outline btn-lg">Try Gap Analysis</a>
+    </div>
+    <div class="hero-meta">
+      <span>✓ 10–15 minute assessment</span>
+      <span>✓ Completely confidential</span>
+      <span>✓ Works offline</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ STATS STRIP ═══════════════════════ -->
+<section class="stats-strip">
+  <div class="stats-grid">
+    <div>
+      <div class="stat-num">8</div>
+      <div class="stat-label">Analysis Dimensions</div>
+    </div>
+    <div>
+      <div class="stat-num">19</div>
+      <div class="stat-label">Supported Currencies</div>
+    </div>
+    <div>
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Privacy First</div>
+    </div>
+    <div>
+      <div class="stat-num">0</div>
+      <div class="stat-label">Account Required</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FEATURES ═══════════════════════ -->
+<section class="section">
+  <div class="section-hdr">
+    <div class="section-eyebrow">The Platform</div>
+    <h2 class="section-title">Everything you need for your next career move</h2>
+    <p class="section-desc">Eight specialised tools working together to give you unprecedented clarity on where you stand, where you're going, and exactly how to get there.</p>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">★</div>
+      <h3>Profile Assessment</h3>
+      <p>Market level calibration, comparative titles, and profile strength scoring with benchmark achievements at each level.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📄</div>
+      <h3>Resume Intelligence</h3>
+      <p>Style guide, language analysis, doer-to-achiever rewrites, and ATS optimisation tailored to your market tier.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📊</div>
+      <h3>Market Intelligence</h3>
+      <p>Salary benchmarks in your local currency with target companies scored by fit, headcount, HQ, and remote policy.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💡</div>
+      <h3>Investor Intel</h3>
+      <p>Recently funded companies actively building teams — reach out before the job is even posted.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🌐</div>
+      <h3>Cross-Industry Fit</h3>
+      <p>Adjacent industries where professionals with your background are in high demand — often at a premium.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🤝</div>
+      <h3>Contact Strategy</h3>
+      <p>Who to reach out to, on which platform, and exactly how — calibrated to your seniority level.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🎯</div>
+      <h3>JD Alignment</h3>
+      <p>Paste any job description and get an instant alignment score with tailored resume recommendations.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📈</div>
+      <h3>Gap Analysis</h3>
+      <p>AI-powered readiness scoring with personalised coaching plans — upload a resume and JD for evidence-based analysis.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💱</div>
+      <h3>Multi-Currency</h3>
+      <p>Salary benchmarks in 19 currencies including USD, EUR, GBP, CAD, AUD, INR, SGD, and more.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ SHOWCASE 1 — GAP ANALYSIS ═══════════════════════ -->
+<section class="showcase">
+  <div class="showcase-grid">
+    <div class="showcase-content">
+      <div class="section-eyebrow">📈 Gap Analysis</div>
+      <h2>Know exactly what stands between you and the role you want</h2>
+      <p>Upload your resume and the job description. Get a precise, evidence-based analysis across 6–10 dimensions — with a readiness score, side-by-side gap breakdown, keyword matching, and a personalised coaching plan broken into This Week, 30–90 Days, and 6–18 Months.</p>
+      <ul class="showcase-list">
+        <li><span class="check">✓</span> Upload resume &amp; JD as PDF, DOCX, or TXT</li>
+        <li><span class="check">✓</span> Evidence-based analysis grounded in actual content</li>
+        <li><span class="check">✓</span> Keyword match vs. missing analysis</li>
+        <li><span class="check">✓</span> 3-tier coaching plan with specific actions</li>
+        <li><span class="check">✓</span> Resume tweaks tailored to the JD</li>
+      </ul>
+      <a href="gap-analysis.html" class="btn btn-primary">Try Gap Analysis →</a>
+    </div>
+    <div class="showcase-visual">
+      <div class="showcase-visual-eyebrow">Readiness Score · VP of Engineering</div>
+      <div class="showcase-visual-num">68<span style="font-size:32px">%</span></div>
+      <div class="showcase-visual-label">Partially Ready · 12–18 months to fully ready</div>
+      <div class="showcase-visual-bars">
+        <div class="bar-row"><span>Technical Leadership</span><strong>82%</strong></div>
+        <div class="bar"><div class="bar-fill" style="width:82%"></div></div>
+        <div class="bar-row"><span>P&amp;L Ownership</span><strong>42%</strong></div>
+        <div class="bar"><div class="bar-fill" style="width:42%;background:#fcd34d"></div></div>
+        <div class="bar-row"><span>Board Interaction</span><strong>28%</strong></div>
+        <div class="bar"><div class="bar-fill" style="width:28%;background:#f87171"></div></div>
+        <div class="bar-row"><span>Team Scaling</span><strong>91%</strong></div>
+        <div class="bar"><div class="bar-fill" style="width:91%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ SHOWCASE 2 — MARKET INTEL ═══════════════════════ -->
+<section class="showcase reverse" style="background:#fff">
+  <div class="showcase-grid">
+    <div class="showcase-visual" style="background:linear-gradient(145deg, #0f766e, #134e4a)">
+      <div class="showcase-visual-eyebrow">Salary Intelligence · New York</div>
+      <div class="showcase-visual-num">$185K</div>
+      <div class="showcase-visual-label">Target range · 38% above national median</div>
+      <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:16px;margin-top:20px">
+        <div style="font-size:11px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px">Top Target Companies</div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08)">
+            <div>
+              <div style="color:#fff;font-weight:600">Apex Systems Group</div>
+              <div style="color:rgba(204,251,241,.55);font-size:11px;margin-top:2px">Enterprise · 10,000+ · Austin, TX · 🌐 Remote</div>
+            </div>
+            <span style="background:var(--amber);color:var(--teal-900);font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px">95% fit</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08)">
+            <div>
+              <div style="color:#fff;font-weight:600">Catalyst Digital Labs</div>
+              <div style="color:rgba(204,251,241,.55);font-size:11px;margin-top:2px">Growth · 150–300 · Denver, CO · 🌐 Remote</div>
+            </div>
+            <span style="background:var(--amber);color:var(--teal-900);font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px">94% fit</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="color:#fff;font-weight:600">NexaTech Corporation</div>
+              <div style="color:rgba(204,251,241,.55);font-size:11px;margin-top:2px">Large · 2,500–5,000 · Seattle, WA · 🌐 Remote</div>
+            </div>
+            <span style="background:var(--amber);color:var(--teal-900);font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px">92% fit</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="showcase-content">
+      <div class="section-eyebrow">📊 Market Intelligence</div>
+      <h2>Data that respects where you actually work and earn</h2>
+      <p>Location-adjusted salary benchmarks calibrated to 18 major metros, with high-cost premium multipliers applied automatically. Target companies scored by fit and filtered by size, headcount, HQ, and remote-friendliness.</p>
+      <ul class="showcase-list">
+        <li><span class="check">✓</span> 18 metro cost-of-living multipliers built in</li>
+        <li><span class="check">✓</span> 19-currency conversion (USD, EUR, GBP, CAD, INR, JPY, more)</li>
+        <li><span class="check">✓</span> Full company profiles: stage, headcount, HQ, remote policy</li>
+        <li><span class="check">✓</span> Work arrangement matching (Remote / Hybrid / On-site / Flexible)</li>
+      </ul>
+      <a href="app.html" class="btn btn-primary">Explore Market Intel →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ SHOWCASE 3 — RESUME GUIDE ═══════════════════════ -->
+<section class="showcase">
+  <div class="showcase-grid">
+    <div class="showcase-content">
+      <div class="section-eyebrow">📄 Resume Intelligence</div>
+      <h2>Every recommendation shown side-by-side with your rewrite</h2>
+      <p>Five comprehensive sections: format &amp; structure, doer-to-achiever language rewrites, quantification guide by metric type, concern-specific fixes, and ATS optimisation. Every weak statement is shown next to its achievement-ready rewrite.</p>
+      <ul class="showcase-list">
+        <li><span class="check">✓</span> Language analysis scoring your current resume</li>
+        <li><span class="check">✓</span> Real passive sentences extracted &amp; rewritten</li>
+        <li><span class="check">✓</span> Quantification templates for every metric type</li>
+        <li><span class="check">✓</span> ATS keyword optimisation checklist</li>
+        <li><span class="check">✓</span> All recommendations included in the downloadable PDF report</li>
+      </ul>
+      <a href="app.html" class="btn btn-primary">See Resume Guide →</a>
+    </div>
+    <div class="showcase-visual" style="background:#fff;color:var(--slate-900);border:1px solid var(--slate-200);box-shadow:0 24px 60px rgba(15,23,42,.12)">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--slate-400);margin-bottom:16px">Doer → Achiever Rewrite</div>
+      <div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:9px;padding:14px;margin-bottom:10px">
+        <div style="font-size:10px;font-weight:700;color:var(--red-800);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px">✕ Before</div>
+        <div style="font-size:13.5px;color:var(--slate-600);font-style:italic">Responsible for managing a team of engineers</div>
+      </div>
+      <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:9px;padding:14px">
+        <div style="font-size:10px;font-weight:700;color:var(--green-800);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px">✓ After</div>
+        <div style="font-size:13.5px;color:#166534;font-weight:500;line-height:1.6">Led a cross-functional team of 12 engineers, improving sprint velocity by 28% and reducing P1 incidents by 40%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ CTA ═══════════════════════ -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Ready to get the clarity you deserve?</h2>
+    <p>Complete the assessment in 10–15 minutes. Get an intelligence report that most people pay a career coach $500+ to assemble.</p>
+    <div class="hero-ctas">
+      <a href="app.html" class="btn btn-amber btn-lg">Begin My Analysis →</a>
+      <a href="gap-analysis.html" class="btn btn-outline btn-lg">Try Gap Analysis</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">✦ Career<span>Compass</span></div>
+      <p class="footer-tagline">Your personal career intelligence platform. Built for professionals who want clarity, data, and direction for their next move.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <a href="app.html">Full Platform</a>
+      <a href="gap-analysis.html">Gap Analysis</a>
+      <a href="about.html">How It Works</a>
+      <a href="about.html#privacy">Privacy</a>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <a href="about.html#faq">FAQ</a>
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      <a href="about.html#contact">Contact</a>
+      <a href="about.html#license">License</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© <span id="yr"></span> CareerCompass · Candidate Intelligence Platform</div>
+    <div>Built with care · Works completely offline · No tracking</div>
+  </div>
+</footer>
+
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
